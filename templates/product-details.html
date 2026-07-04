@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<nav class="bg-white shadow p-5 flex justify-between">
+
+<h1 class="text-2xl font-bold text-indigo-600">
+ShopSphere
+</h1>
+
+<a href="/product"
+class="text-indigo-600 font-semibold">
+← Back to Products
+</a>
+
+</nav>
+
+<div class="container mx-auto mt-10">
+
+<div class="bg-white rounded-xl shadow-lg p-8 grid md:grid-cols-2 gap-10">
+
+<img id="image"
+class="w-full h-96 object-contain">
+
+<div>
+
+<p id="category"
+class="text-gray-500"></p>
+
+<h1 id="title"
+class="text-4xl font-bold mt-3"></h1>
+
+<p id="rating"
+class="text-yellow-500 mt-3"></p>
+
+<h2 id="price"
+class="text-3xl font-bold text-green-600 mt-5"></h2>
+
+<p id="description"
+class="mt-6 text-gray-600"></p>
+<div class="mt-8">
+
+    <h3 class="font-semibold mb-3">
+        Quantity
+    </h3>
+
+    <div class="flex items-center gap-4">
+
+        <button id="minus"
+            class="bg-gray-300 w-10 h-10 rounded-lg text-xl">
+            -
+        </button>
+
+        <span id="quantity"
+            class="text-2xl font-bold">
+            1
+        </span>
+
+        <button id="plus"
+            class="bg-gray-300 w-10 h-10 rounded-lg text-xl">
+            +
+        </button>
+
+    </div>
+
+</div>
+<div class="mt-8 flex gap-5">
+
+<button id="addCart"
+class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700">
+
+🛒 Add to Cart
+
+</button>
+
+<button
+class="bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600">
+
+❤️ Wishlist
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const product=JSON.parse(localStorage.getItem("selectedProduct"));
+
+document.getElementById("image").src=product.thumbnail;
+
+document.getElementById("title").innerHTML=product.title;
+
+document.getElementById("category").innerHTML=product.category;
+
+document.getElementById("price").innerHTML="$"+product.price;
+
+document.getElementById("rating").innerHTML="⭐ "+product.rating;
+
+document.getElementById("description").innerHTML=product.description;
+
+let quantity = 1;
+
+document.getElementById("plus").onclick = function(){
+
+    quantity++;
+
+    document.getElementById("quantity").innerHTML = quantity;
+
+}
+
+document.getElementById("minus").onclick = function(){
+
+    if(quantity>1){
+
+        quantity--;
+
+        document.getElementById("quantity").innerHTML = quantity;
+
+    }
+
+}
+
+document.getElementById("addCart").onclick=function(){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push({
+
+    id:product.id,
+
+    title:product.title,
+
+    price:product.price,
+
+    thumbnail:product.thumbnail,
+
+    quantity:quantity
+
+});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert(quantity + " item(s) added to cart!");
+
+};
+
+</script>
+
+</body>
+</html>
